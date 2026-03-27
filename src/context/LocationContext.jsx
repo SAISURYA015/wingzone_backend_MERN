@@ -1,0 +1,22 @@
+"use client";
+
+import { createContext, useContext, useState } from "react";
+
+const LocationContext = createContext();
+
+export function LocationProvider({ children }) {
+  const [selectedLocation, setSelectedLocation] = useState("");
+  const [userLocation, setUserLocation] = useState(null);
+
+  return (
+    <LocationContext.Provider
+      value={{ selectedLocation, setSelectedLocation, userLocation, setUserLocation }}
+    >
+      {children}
+    </LocationContext.Provider>
+  );
+}
+
+export function useLocation() {
+  return useContext(LocationContext);
+}

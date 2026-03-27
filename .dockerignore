@@ -1,0 +1,21 @@
+# Ignore node_modules
+node_modules
+npm-debug.log
+
+# Ignore git
+.git
+.gitignore
+
+# Ignore Next.js build output (we build fresh in Docker)
+.next
+
+# Ignore development files
+*.md
+.env*.local
+.eslintcache
+
+# Ignore IDE files
+.idea
+.vscode
+*.swp
+*.swo

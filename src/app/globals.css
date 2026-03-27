@@ -1,0 +1,234 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+:root {
+  --menu-offset: 180px;
+}
+
+section {
+  scroll-margin-top: var(--menu-offset);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+/* body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+} */
+
+body {
+  font-family: poppins, Roboto, sans-serif; 
+  /* font-family: Poppins,Roboto,"sans-serif"; */
+
+
+  
+  /* font-family: korolev-condensed; */
+}
+
+@keyframes border-move {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+.animate-border-move {
+  animation: border-move 3s linear infinite;
+}
+
+
+
+.text-stroke {
+  -webkit-text-stroke: 1px #E7603E;
+  color: #000000;
+}
+
+.text-stroke-white {
+  -webkit-text-stroke: 0.5px #E7603E;
+  color: transparent;
+}
+
+.text-stroke-amber {
+  -webkit-text-stroke: 0.5px #E7603E;
+  color: transparent;
+}
+
+
+
+
+@keyframes blinkFade {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.blink-text {
+  animation: blinkFade 1.25s ease-in-out 0s infinite;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.2s ease-out;
+}
+
+
+@keyframes circular-shine {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-circular-shine {
+  animation: circular-shine 3s linear infinite;
+}
+
+.bg-conic-shine {
+  background: conic-gradient(
+    from 0deg,
+    transparent,
+    white,
+    transparent 30%
+  );
+}
+
+
+/* Slide from Left */
+@keyframes slideLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-80px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Slide from Right */
+@keyframes slideRight {
+  0% {
+    opacity: 0;
+    transform: translateX(80px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Slide from Top */
+@keyframes slideTop {
+  0% {
+    opacity: 0;
+    transform: translateY(-80px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Slide from Down */
+@keyframes slideDown {
+  0% {
+    opacity: 0;
+    transform: translateY(80px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* Animation Classes */
+
+.animate-left {
+  animation: slideLeft 1s ease-out forwards;
+}
+
+.animate-right {
+  animation: slideRight 1s ease-out forwards;
+}
+
+
+.animate-top {
+  animation: slideTop 1s ease-out forwards;
+}
+
+.animate-down {
+  animation: slideDown 1s ease-out forwards;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.franchise-container {
+  scroll-snap-type: y mandatory;
+  overflow-y: auto;
+  height: 100vh;
+}
+
+.franchise-section {
+  scroll-snap-align: start;
+  min-height: 100vh;
+}
